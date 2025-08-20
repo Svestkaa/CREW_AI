@@ -1,0 +1,79 @@
+--- # Přidán dokument start
+# tasks.yaml - Opraveno podle yamllint výstupu
+ResearchAndProposeHotels:
+  description: >
+    Thoroughly research and propose 3-5 suitable hotels within 100km of Prague
+    that meet the following criteria:
+    - Availability for January 9th to 10th, 2026.
+    - Capacity to accommodate 40 people.
+    - Rated 3 stars or more.
+  expected_output: >
+    A structured report listing 3-5 hotel options. For each hotel, include:
+    - Hotel Name
+    - Exact Location (City, Address)
+    - Verified Availability for Jan 9-10, 2026
+    - Max Capacity for Accommodation & Conference Facilities
+    - Star Rating
+    - Brief suitability description for a corporate offsite
+    - Estimated Price Range (per night / per person for accommodation,
+      conference room fees)
+  agent: HotelResearcher
+  output_file: knowledge/proposed_hotels.md
+
+AnalyzeTransportOptions:
+  description: >
+    Based on the hotel options provided by the HotelResearcher, thoroughly analyze
+    and propose detailed public transportation (train and bus) options for 40 attendees
+    traveling from Prague to each suggested venue.
+  expected_output: >
+    A detailed report for each proposed hotel, outlining:
+    - Best train routes from Prague (including station, approximate travel time,
+      frequency, and number of transfers).
+    - Best bus routes from Prague (including station, approximate travel time,
+      frequency, and number of transfers).
+    - Overall practicality and convenience for a group of 40 people.
+  agent: LogisticMaster
+  context:
+    - ResearchAndProposeHotels
+  output_file: knowledge/transport_options.md
+
+CreateOffsiteProgram:
+  description: >
+    Design a comprehensive program and agenda for the 3-day offsite event.
+    This includes:
+    - Friday afternoon (2 PM - 5 PM): Focus on team-building activities
+      and company values alignment.
+    - Friday evening: Dedicated to entertainment and social interaction.
+    - Saturday morning (9 AM - 12 PM - noon): Suggest two distinct trek options
+      for a common team walk (approx. 5km and approx. 10km).
+  expected_output: >
+    A detailed 3-day agenda, specifying:
+    - Time slots for each activity.
+    - Concrete proposals for team-building exercises, evening entertainment,
+      and trek routes (with brief descriptions and difficulty).
+    - Any necessary materials or setup for each activity.
+  agent: TeamBuildingManager
+  output_file: knowledge/offsite_program.md
+
+CompileBudgetAndSummary:
+  description: >
+    Gather all compiled information from the HotelResearcher (estimated venue/accommodation/
+    conference costs), LogisticMaster (transportation costs and details), and
+    TeamBuildingManager (program and activity costs). Based on this data, compile a preliminary
+    overall budget for the offsite. Finally, prepare a concise, actionable summary report
+    for executive approval.
+  expected_output: >
+    A comprehensive summary report including:
+    - A detailed, itemized preliminary budget for the entire offsite event
+      (accommodation, conference, transport, program, catering estimates).
+    - A summary of the recommended hotel options with pros and cons.
+    - An overview of the proposed transportation solutions.
+    - Highlights of the designed team-building program and entertainment.
+    - Key recommendations and any identified cost-saving opportunities.
+    The report should be structured for direct presentation to management.
+  agent: BudgetAndAdminCoordinator
+  context:
+    - ResearchAndProposeHotels
+    - AnalyzeTransportOptions
+    - CreateOffsiteProgram
+  output_file: knowledge/final_offsite_report.md
